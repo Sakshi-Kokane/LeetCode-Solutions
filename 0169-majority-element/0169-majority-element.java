@@ -2,16 +2,16 @@ class Solution
 {
     public int majorityElement(int[] nums) 
     {
-        int count=0;
-        int element=-1;
-        for(int num : nums)
+        int count = 0;
+        int result=-1;
+        for(int i=0; i<nums.length; i++)
         {
-            if(count==0)
+            if(count == 0)
             {
-                element=num;
+                result = nums[i];
                 count++;
             }
-            else if(element==num)
+            else if (result == nums[i])
             {
                 count++;
             }
@@ -20,6 +20,6 @@ class Solution
                 count--;
             }
         }
-        return element;
+        return result;
     }
 }
