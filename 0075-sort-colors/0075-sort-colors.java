@@ -5,7 +5,7 @@ class Solution
         int low=0;
         int high=nums.length-1;
         int mid=0;
-        while(mid<high)
+        while(mid<=high)
         {
             if(nums[mid]==0)
             {
@@ -20,7 +20,6 @@ class Solution
             else
             {
                 swap(nums, high, mid);
-                mid++;
                 high--;
             }
         } 
