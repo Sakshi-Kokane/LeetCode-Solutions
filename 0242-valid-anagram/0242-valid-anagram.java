@@ -1,24 +1,25 @@
-class Solution {
+class Solution 
+{
     public boolean isAnagram(String s, String t) 
     {
-        if(s.length()!=t.length())
+        if(s.length() != t.length())
         {
             return false;
         }
-        int alphabets[]=new int[26];
+        int c[] = new int[26];
+        Arrays.fill(c, 0);
         for(int i=0; i<s.length(); i++)
         {
-            alphabets[s.charAt(i)-'a']++;
-            alphabets[t.charAt(i)-'a']--;
+            c[s.charAt(i)-'a']++;
+            c[t.charAt(i)-'a']--;
         }
         for(int i=0; i<26; i++)
         {
-            if(alphabets[i]>0)
+            if(c[i]>0)
             {
                 return false;
             }
         }
         return true;
-
     }
 }
