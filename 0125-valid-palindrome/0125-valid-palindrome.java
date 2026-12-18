@@ -4,13 +4,14 @@ class Solution
     {
         int left=0;
         int right=s.length()-1;
-        while(left<right)
+
+        while(left <=right)
         {
-            while(left<right && !Character.isLetterOrDigit(s.charAt(left)))
+            while(left<right && !alphanum(s.charAt(left)))
             {
                 left++;
             }
-            while(left<right && !Character.isLetterOrDigit(s.charAt(right)))
+            while(left<right && !alphanum(s.charAt(right)))
             {
                 right--;
             }
@@ -22,6 +23,16 @@ class Solution
             right--;
         }
         return true;
-        
+    }
+    public boolean alphanum(char ch)
+    {
+        if((ch >= 'A' && ch <='Z') ||
+            (ch >= 'a' && ch <='z')||
+            (ch >= '0' && ch <='9')
+        )
+        {
+            return true;
+        }
+        return false;
     }
 }
