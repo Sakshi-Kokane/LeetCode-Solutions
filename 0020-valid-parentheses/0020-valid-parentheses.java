@@ -5,25 +5,25 @@ class Solution
         Stack<Character> st = new Stack<>();
         for(int i=0; i<s.length(); i++)
         {
-            if(s.charAt(i)=='[' ||
-                s.charAt(i)=='(' ||
-                s.charAt(i)=='{')
+            char ch = s.charAt(i);
+            if(ch=='(' || ch=='[' || ch=='{')
+            {
+                st.push(ch);
+            }
+            else
+            {
+                if(st.isEmpty())
                 {
-                    st.push(s.charAt(i));
+                    return false;
                 }
-                else
-                {
-                    if(st.isEmpty())
+                if(ch==')' && st.peek()!='(' ||
+                    ch==']' && st.peek()!='[' ||
+                    ch=='}' && st.peek()!='{')
                     {
                         return false;
                     }
-                    if(s.charAt(i)==')' && st.pop()!='(' ||
-                        s.charAt(i)=='}' && st.pop()!='{' ||
-                        s.charAt(i)==']' && st.pop()!='[')
-                        {
-                            return false;
-                        }
-                }
+                st.pop();
+            }
         }
         if(st.isEmpty())
         {
