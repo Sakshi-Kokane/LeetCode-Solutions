@@ -1,35 +1,32 @@
-class Solution {
+class Solution 
+{
     public int rob(int[] nums) 
     {
-        if(nums.length==1)
+        int n = nums.length;
+        if(n==1)
         {
             return nums[0];
         }
-        if(nums.length==2)
+        if(n==2)
         {
             return Math.max(nums[0], nums[1]);
         }
-       
-        int dp11=nums[0];
-        int dp12=Math.max(nums[0], nums[1]);
 
-        int dp21=0;
-        int dp22=nums[1];
+        int case1 = solve(nums, 0, n-2);
+        int case2 = solve(nums, 1, n-1);
 
-        for(int i=2; i<nums.length-1; i++)
+        return Math.max(case1, case2);
+    }
+    public int solve(int nums[], int start, int end)
+    {
+        int prev1=0;
+        int prev2=0;
+        for(int i=start; i<=end; i++)
         {
-            int current = Math.max(nums[i]+dp11, dp12);
-            dp11=dp12;
-            dp12=current;
+            int current = Math.max(nums[i]+prev2, prev1);
+            prev2=prev1;
+            prev1=current;
         }
-
-        for(int i=2; i<nums.length; i++)
-        {
-            int current = Math.max(nums[i]+dp21, dp22);
-            dp21=dp22;
-            dp22=current;
-        }
-
-        return Math.max(dp12, dp22);
+        return prev1;
     }
 }
