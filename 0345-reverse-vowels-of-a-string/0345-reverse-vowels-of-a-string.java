@@ -2,30 +2,34 @@ class Solution
 {
     public String reverseVowels(String s) 
     {
-        StringBuffer sb = new StringBuffer(s);
-        int i=0;
-        int j=s.length()-1;
-        while(i<j)
+        char str[] = s.toCharArray();
+        int left =0;
+        int right = str.length-1;
+        while(left <= right)
         {
-            while(i<j && !isVowel(sb.charAt(i)))
+            while(left<right && !isVowel(str[left]))
             {
-                i++;
+                left++;
             }
-            while(i<j && !isVowel(sb.charAt(j)))
+            while(left<right && !isVowel(str[right]))
             {
-                j--;
+                right--;
             }
-            char temp=sb.charAt(i);
-            sb.setCharAt(i, s.charAt(j));
-            sb.setCharAt(j, temp);
-            i++;
-            j--;
+            char temp = str[left];
+            str[left] = str[right];
+            str[right] = temp;
+            left++;
+            right--;
         }
-        return sb.toString();
+        return new String(str);
     }
-    boolean isVowel(char ch)
+    public boolean isVowel(char ch)
     {
-        return ch == 'A' || ch=='E' || ch=='I'|| ch=='O' || ch=='U' ||
-        ch=='a' || ch=='e' || ch=='i' || ch=='o' || ch=='u';
+        if(ch=='a' || ch=='e' || ch=='i' || ch=='o' || ch=='u'||
+           ch=='A' || ch=='E' || ch=='I' || ch=='O' || ch=='U')
+           {
+            return true;
+           }
+           return false;
     }
 }
