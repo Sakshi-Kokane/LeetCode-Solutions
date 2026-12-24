@@ -7,15 +7,12 @@ class Solution
         {
             map.put(arr[i], map.getOrDefault(arr[i], 0)+1);
         }
-        ArrayList<Integer> list = new ArrayList<>(map.values());     
-        for(int i=0; i<list.size(); i++)
+        HashSet<Integer> set = new HashSet<>();
+        for(int num : map.values())
         {
-            for(int j=i+1;  j<list.size(); j++)
+            if(!set.add(num))
             {
-                if(list.get(i).equals(list.get(j)))
-                {
-                    return false;
-                }
+                return false;
             }
         }
         return true;
