@@ -17,17 +17,12 @@ class Solution
             chars[index++]=ch;
             if(count>1)
             {
-                int divisor=1;
-                while(count/divisor>=10)
+                String str = String.valueOf(count);
+                for(int j=0; j<str.length(); j++)
                 {
-                    divisor*=10;
+                    chars[index++]=str.charAt(j);
                 }
-                while(divisor>0)
-                {
-                    chars[index++] = (char) ('0' + count / divisor);
-                    count %= divisor;
-                    divisor /= 10;
-                }
+
             }
         }
         return index;
