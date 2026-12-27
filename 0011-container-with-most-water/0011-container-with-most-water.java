@@ -1,28 +1,24 @@
-class Solution {
+class Solution 
+{
     public int maxArea(int[] height) 
     {
-        int left = 0;
+        int left=0;
         int right=height.length-1;
-        int maxArea=0;
-        while(left<right)
+        int max=0;
+        while(left<=right)
         {
-            int width = right - left;
-            int currentHeight = Math.min(height[left], height[right]);
-            int currentArea = width * currentHeight;
-
-            if(currentArea > maxArea)
-            {
-                maxArea=currentArea;
-            }
-            if(height[left] < height[right])
-            {
-                left++;
-            }
-            else
+            int min = Math.min(height[left], height[right]);
+            int water=min*(right-left);
+            max=Math.max(max, water);
+            if(height[left]>height[right])
             {
                 right--;
             }
+            else
+            {
+                left++;
+            }
         }
-        return maxArea;
+        return max;
     }
 }
