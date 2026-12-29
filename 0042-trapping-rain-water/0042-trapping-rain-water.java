@@ -3,38 +3,31 @@ class Solution
     public int trap(int[] height) 
     {
         int n = height.length;
-        int total=0;
-        int leftmax=0;
-        int rightmax=0;
-        int l=0;
-        int r=n-1;
-        while(l<r)
+        if(n<0)
         {
-            if(height[l]<=height[r])
+            return 0;
+        }
+        int left=0;
+        int right=n-1;
+        int leftMax=height[left];
+        int rightMax=height[right];
+        int totalWater=0;
+        while(left<right)
+        {
+            if(leftMax<rightMax)
             {
-                if(leftmax>height[l])
-                {
-                    total+=leftmax-height[l];
-                }
-                else
-                {
-                    leftmax=height[l];
-                }
-                l++;
+                left++;
+                leftMax=Math.max(height[left], leftMax);
+                totalWater+=leftMax-height[left];
             }
             else
             {
-                if(rightmax>height[r])
-                {
-                    total+=rightmax-height[r];
-                }
-                else
-                {
-                    rightmax=height[r];
-                }
-                r--;
+                right--;
+                rightMax = Math.max(height[right], rightMax);
+                totalWater+=rightMax-height[right];
             }
+
         }
-        return total;
-    } 
+        return totalWater;
+    }
 }
