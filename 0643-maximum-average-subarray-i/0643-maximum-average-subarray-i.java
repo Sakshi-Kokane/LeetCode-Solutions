@@ -3,19 +3,18 @@ class Solution
     public double findMaxAverage(int[] nums, int k) 
     {
         int n = nums.length;
-        int sum=0;
-        for(int i=0; i<k; i++)
+        double MaxAvg=Double.NEGATIVE_INFINITY;
+        for(int i=0; i<=n-k; i++)
         {
-            sum+=nums[i];
-        }
-        int maxSum=sum;
+            int sum = 0;
+            for(int j=i; j<i+k; j++)
+            {
+                sum+=nums[j];
+            }
+            double avg = (double)sum/k;
+            MaxAvg = Math.max(MaxAvg, avg);
 
-        for(int i=k; i<n; i++)
-        {
-            sum = sum-nums[i-k]+nums[i];
-            maxSum = Math.max(sum, maxSum);
         }
-
-        return (double)maxSum/k;
+        return MaxAvg;
     }
 }
