@@ -12,11 +12,11 @@ class Solution
             if(map.get(s)==1)
             {
                 k--;
-            }
-            if(k==0)
-            {
-                return s;
-            }
+                if(k==0)
+                {
+                    return s;
+                }
+            } 
         }
         return "";
     }
